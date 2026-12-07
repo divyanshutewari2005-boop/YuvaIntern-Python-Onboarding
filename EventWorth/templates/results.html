@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EventWorth | Recommendations</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container wide">
+
+    <h1>Your Recommended Opportunities</h1>
+
+    <p class="subtitle">
+        Personalized recommendations based on your profile.
+    </p>
+
+    <p>
+        Profession: <strong>{{ user.profession }}</strong>
+    </p>
+
+    {% for item in recommendations %}
+
+    <div class="event-card">
+
+        <div class="event-header">
+
+            <h2>{{ item.event.title }}</h2>
+
+            <span class="score">
+                {{ item.score }}% Match
+            </span>
+
+        </div>
+
+        <p>{{ item.event.description }}</p>
+
+        <p>
+            <strong>Type:</strong>
+            {{ item.event.event_type }}
+        </p>
+
+        <p>
+            <strong>Experience:</strong>
+            {{ item.event.experience_level }}
+        </p>
+
+        <p>
+            <strong>Mode:</strong>
+            {{ item.event.mode }}
+        </p>
+
+        <p>
+            <strong>Cost:</strong>
+            ₹{{ item.event.cost }}
+        </p>
+
+    </div>
+
+    {% else %}
+
+    <p>No opportunities found.</p>
+
+    {% endfor %}
+
+    <a href="/" class="back-link">
+        ← Update Profile
+    </a>
+
+</div>
+
+</body>
+</html>

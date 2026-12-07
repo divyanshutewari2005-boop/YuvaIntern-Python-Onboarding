@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EventWorth | Admin Panel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>EventWorth Admin</h1>
+
+    <p class="subtitle">
+        Add new opportunities to the platform.
+    </p>
+
+    <form action="/add-event" method="POST">
+
+        <label>Event Title</label>
+        <input type="text" name="title" required>
+
+        <label>Event Type</label>
+        <select name="event_type" required>
+            <option value="Workshop">Workshop</option>
+            <option value="Hackathon">Hackathon</option>
+            <option value="Webinar">Webinar</option>
+            <option value="Internship">Internship</option>
+            <option value="Conference">Conference</option>
+            <option value="Seminar">Seminar</option>
+            <option value="Competition">Competition</option>
+        </select>
+
+        <label>Relevant Professions</label>
+        <input type="text" name="professions"
+               placeholder="Student,Developer" required>
+
+        <label>Interests</label>
+        <input type="text" name="interests"
+               placeholder="AI,Programming,Technology" required>
+
+        <label>Required Skills</label>
+        <input type="text" name="skills"
+               placeholder="Python,ML,Problem Solving" required>
+
+        <label>Experience Level</label>
+        <select name="experience_level">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+
+        <label>Event Mode</label>
+        <select name="mode">
+            <option>Online</option>
+            <option>Offline</option>
+        </select>
+
+        <label>Event Cost (₹)</label>
+        <input type="number" name="cost"
+               min="0" step="0.01" required>
+
+        <label>Description</label>
+        <textarea name="description"
+                  rows="4" required></textarea>
+
+        <button type="submit">
+            Add Opportunity
+        </button>
+
+    </form>
+
+    <a href="/" class="back-link">
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

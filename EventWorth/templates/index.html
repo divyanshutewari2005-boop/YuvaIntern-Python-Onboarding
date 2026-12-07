@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EventWorth | Smart Opportunity Recommender</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <h1>EventWorth</h1>
+
+        <p class="subtitle">
+            Don't attend everything. Attend what moves you forward.
+        </p>
+
+        <p>
+            Discover workshops, hackathons, internships,
+            conferences and other opportunities that match
+            your professional goals.
+        </p>
+
+        <!-- ADMIN LINK -->
+
+        <div style="margin: 20px 0;">
+            <a href="{{ url_for('admin') }}" class="back-link">
+                Admin Panel →
+            </a>
+        </div>
+
+        <hr>
+
+        <!-- PROFILE FORM -->
+
+        <h2 style="margin: 20px 0;">
+            Build Your Professional Profile
+        </h2>
+
+        <form action="{{ url_for('recommend') }}" method="POST">
+
+            <!-- PROFESSION -->
+
+            <label for="profession">
+                What is your profession?
+            </label>
+
+            <select id="profession"
+                    name="profession"
+                    required>
+
+                <option value="">Select Profession</option>
+
+                <option value="Student">Student</option>
+
+                <option value="Developer">Developer</option>
+
+                <option value="Designer">Designer</option>
+
+                <option value="Entrepreneur">Entrepreneur</option>
+
+                <option value="Analyst">Analyst</option>
+
+                <option value="Researcher">Researcher</option>
+
+            </select>
+
+
+            <!-- INTERESTS -->
+
+            <label for="interests">
+                What are your interests?
+            </label>
+
+            <input
+                type="text"
+                id="interests"
+                name="interests"
+                placeholder="AI, Machine Learning, Programming"
+                required
+            >
+
+            <small>
+                Enter multiple interests separated by commas.
+            </small>
+
+
+            <!-- SKILLS -->
+
+            <label for="skills">
+                What skills do you have?
+            </label>
+
+            <input
+                type="text"
+                id="skills"
+                name="skills"
+                placeholder="Python, Java, Problem Solving"
+                required
+            >
+
+            <small>
+                Enter your skills separated by commas.
+            </small>
+
+
+            <!-- EXPERIENCE -->
+
+            <label for="experience">
+                Your Experience Level
+            </label>
+
+            <select id="experience" name="experience" required>
+
+                <option value="Beginner">Beginner</option>
+
+                <option value="Intermediate">Intermediate</option>
+
+                <option value="Advanced">Advanced</option>
+
+            </select>
+
+
+            <!-- BUDGET -->
+
+            <label for="budget">
+                Maximum Budget (₹)
+            </label>
+
+            <input
+                type="number"
+                id="budget"
+                name="budget"
+                min="0"
+                step="0.01"
+                value="200"
+                required
+            >
+
+
+            <!-- EVENT MODE -->
+
+            <label for="mode">
+                Preferred Event Mode
+            </label>
+
+            <select id="mode" name="mode" required>
+
+                <option value="Both">Both Online and Offline</option>
+
+                <option value="Online">Online</option>
+
+                <option value="Offline">Offline</option>
+
+            </select>
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button type="submit">
+                Find Opportunities →
+            </button>
+
+        </form>
+
+        <!-- FOOTER -->
+
+        <p style="text-align: center; margin-top: 25px;">
+            EventWorth – Find opportunities that matter.
+        </p>
+
+    </div>
+
+</body>
+
+</html>
